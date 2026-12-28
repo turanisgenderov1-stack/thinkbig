@@ -1,5 +1,5 @@
 // ADMIN PANEL. Yalnız saytın sahibi üçün yüklənir (data.js). T: saytın ümumi funksiyaları və yaddaş (T.s)
-self.tbAdmin=T=>{const{$,X,el,say,esc,https,derive,ord,D,ready,C0,BZ,clean,s}=T;
+self.tbAdmin=T=>{const{$,X,el,say,esc,https,derive,ord,D,ready,fail,C0,BZ,clean,s}=T;
 const MB=s.files?.max||32,DAY=864e5,KEEP=30,hooks={site:[],works:[],reviews:[],leads:[],trash:[]},secs={},body=$('a-body'),az=()=>T.ln!='ru';
 $('a-gate').textContent='';$('a-gate').append(s.kind=='github'?X('Dəyişikliklər ziyarətçilərə 1-2 dəqiqəyə görünür. Bu bölməni yalnız siz görürsünüz.','Изменения становятся видны посетителям через 1-2 минуты. Этот раздел видите только вы.'):X('Dəyişiklik saxlanan kimi saytda görünür. Bu bölməni yalnız siz görürsünüz.','Изменения появляются на сайте сразу после сохранения. Этот раздел видите только вы.'));
 body.textContent='';body.hidden=false;
@@ -10,7 +10,7 @@ const sec=(k,a,r)=>{const b=el('button','',X(a,r)),x=el('div','as');b.type='butt
 const btn=(a,r,cls='pill')=>{const b=el('button',cls,X(a,r));b.type='button';return b},relabel=(b,a,r)=>{b.textContent='';b.append(X(a,r))};
 const msg=()=>{const m=el('p','am');m.setAttribute('role','status');return m};
 const run=async(b,m,f,a='Saxlanıldı.',r='Сохранено.')=>{b.disabled=true;try{await f();say(m,a,r);return true}catch(e){say(m,'Alınmadı, yenidən cəhd edin. '+(e?.message||''),'Не получилось, попробуйте ещё раз. '+(e?.message||''),true);return false}finally{b.disabled=false}};
-const wait=(m,c)=>ready[c]||(say(m,'Məlumat hələ yüklənir, bir neçə saniyə gözləyin.','Данные ещё загружаются, подождите несколько секунд.',true),false);
+const wait=(m,c)=>ready[c]||(fail[c]?say(m,'Yazılmadı. '+fail[c].az,'Не сохранено. '+fail[c].ru,true):say(m,'Məlumat hələ yüklənir, bir neçə saniyə gözləyin.','Данные ещё загружаются, подождите несколько секунд.',true),false);
 // ikinci basışda təsdiq
 const twice=(b,a,r,a2,r2,f)=>{let sure=false;b.addEventListener('click',()=>{if(sure){sure=false;relabel(b,a,r);f();return}sure=true;relabel(b,a2,r2);setTimeout(()=>{if(sure&&b.isConnected){sure=false;relabel(b,a,r)}},4000)})};
 const day=t=>{const d=new Date(t);return`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`},iso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},nice=v=>v.split('-').reverse().join('.');
@@ -19,6 +19,11 @@ const opt=(v,a,r)=>{const o=el('option');o.value=v;o.dataset.az=esc(a);o.dataset
 const toTrash=async(c,d)=>{const{id,...x}=d;await s.save('trash',c+'~'+id,{c,oid:id,d:x,at:Date.now()});await s.del(c,id)};
 const save=(n,data,m,b)=>s.dl?run(b,m,()=>s.dl.save({filename:n,data}),'Fayl hazırdır.','Файл готов.'):say(m,'Bu cihazda fayl endirmək mümkün deyil. Saytı kompüterdə açın.','На этом устройстве скачать файл нельзя. Откройте сайт на компьютере.',true);
 
+// icazə və əlaqə problemləri: səbəb, yenidən yoxlama və başqa tokenlə giriş
+const box=el('div','warn tr');box.setAttribute('role','alert');box.hidden=true;body.prepend(box);let bad=[];
+const trouble=()=>{const l=[...new Map([...bad,...Object.values(fail)].map(e=>[e.az||e.message,e])).values()];box.hidden=!l.length;box.textContent='';if(!l.length)return;for(const e of l)box.append(el('p','late',X(e.az||e.message,e.ru||e.message)));if(!s.check)return;
+ const a=el('a','pill',X('Tokenlərin siyahısı','Список токенов')),r=btn('Yenidən yoxla','Проверить снова','pill solid'),o=btn('Başqa tokenlə daxil ol','Войти с другим токеном');a.href='https://github.com/settings/personal-access-tokens';a.target='_blank';a.rel='noopener';o.addEventListener('click',s.signOut);r.addEventListener('click',async()=>{r.disabled=true;await probe();await s.reload()});box.append(el('div','acts',r,o,a))};
+const probe=async()=>{if(s.check){bad=await s.check().catch(e=>[e]);trouble()}};
 const ov=sec('v','İcmal','Обзор');
 // QİYMƏTLƏR, TƏKLİF, ƏLAQƏ: hamısı bir sənəddədir (site/config)
 const conf=(x,groups,extra)=>{const inp={},tab=$(x.id.replace('as','at'));let dirty=false;const mark=v=>{dirty=v;tab.classList.toggle('dirty',v)};
@@ -40,7 +45,7 @@ const list=(x,c,fields,title,line,az0,ru0,{top,view,quick,acts}={})=>{let edit=n
   const f=inp.file?.i.files[0],old=edit;if(f&&!s.files){say(m,'Bu cihazda fayl yükləmək mümkün deyil.','На этом устройстве загрузка файлов недоступна.',true);return}
   if(f&&f.size>MB*1048576){say(m,`Fayl ${MB} MB-dan böyükdür.`,`Файл больше ${MB} МБ.`,true);return}
   if(await run(b,m,async()=>{o.at=old?.at||Date.now();if(old?.file){o.file=old.file;o.vid=!!old.vid}if(f){say(m,'Fayl yüklənir...','Загружаем файл...');const vid=f.type=='video/mp4',r=await s.files.upload(vid?f:await small(f));o.file=r.id;o.vid=vid}await s.save(c,old?.id,o)}))reset()});
- const draw=()=>{ul.textContent='';const l=(view||(q=>q))(ord(D[c]));if(!l.length)ul.append(el('li','',!ready[c]?X('Yüklənir...','Загружаем...'):D[c].length?X('Heç nə tapılmadı.','Ничего не найдено.'):X('Hələ heç nə yoxdur.','Пока пусто.')));
+ const draw=()=>{ul.textContent='';const l=(view||(q=>q))(ord(D[c]));if(!l.length)ul.append(el('li','',fail[c]?X('Açılmadı.','Не открылось.'):!ready[c]?X('Yüklənir...','Загружаем...'):D[c].length?X('Heç nə tapılmadı.','Ничего не найдено.'):X('Hələ heç nə yoxdur.','Пока пусто.')));
   for(const d of l){const li=el('li','',el('div','',el('b','',title(d)),el('p','',...line(d)))),e=btn('Dəyiş','Изменить'),r=btn('Sil','Удалить');
    if(quick)li.append(quick(d,m));e.addEventListener('click',()=>{edit=d;put(d);head();m.textContent='';h.scrollIntoView({block:'center'});Object.values(inp)[0].i.focus({preventScroll:true})});
    twice(r,'Sil','Удалить','Səbətə atılsın?','В корзину?',()=>run(r,m,async()=>{await toTrash(c,d);if(edit?.id==d.id)reset()},`Səbətə atıldı, ${KEEP} gün ərzində bərpa etmək olar.`,`В корзине, можно восстановить в течение ${KEEP} дней.`));li.append(el('div','acts',...(acts?.(d)||[]),e,r));ul.append(li)}};
@@ -80,7 +85,7 @@ conf(sec('c','Əlaqə','Контакты'),[['Telefon və sosial şəbəkələr'
 // SİSTEM: səbət, ehtiyat nüsxə, artıq fayllar
 const sy=sec('s','Sistem','Система');{const m=msg(),ul=el('ul','al'),names={works:['Portfolio','Портфолио'],reviews:['Rəy','Отзыв'],leads:['Müraciət','Заявка']};let purged=false;
  const draw=()=>{ul.textContent='';if(ready.trash&&!purged){purged=true;const old=D.trash.filter(t=>t.at<Date.now()-KEEP*DAY);(async()=>{for(const t of old)await s.del('trash',t.id)})().catch(()=>{})}
-  const l=ord(D.trash);if(!l.length)ul.append(el('li','',ready.trash?X('Səbət boşdur.','Корзина пуста.'):X('Yüklənir...','Загружаем...')));
+  const l=ord(D.trash);if(!l.length)ul.append(el('li','',fail.trash?X('Açılmadı.','Не открылось.'):ready.trash?X('Səbət boşdur.','Корзина пуста.'):X('Yüklənir...','Загружаем...')));
   for(const t of l){const n=names[t.c]||['',''],left=Math.max(0,Math.ceil((t.at+KEEP*DAY-Date.now())/DAY)),a=btn('Bərpa et','Восстановить'),r=btn('Birdəfəlik sil','Удалить навсегда');a.addEventListener('click',()=>run(a,m,async()=>{if(!names[t.c])throw Error(t.c);await s.save(t.c,t.oid,t.d);await s.del('trash',t.id)},'Bərpa olundu.','Восстановлено.'));twice(r,'Birdəfəlik sil','Удалить навсегда','Silinsin?','Точно удалить?',()=>run(r,m,()=>s.del('trash',t.id),'Silindi.','Удалено.'));
    ul.append(el('li','',el('div','',el('b','',t.d?.name||t.d?.az||t.d?.ru||''),el('p','',X(`${n[0]}. ${left} gündən sonra silinəcək`,`${n[1]}. Удалится через ${left} дн.`))),el('div','acts',a,r)))}};
  hooks.trash.push(draw);
@@ -100,7 +105,7 @@ const sy=sec('s','Sistem','Система');{const m=msg(),ul=el('ul','al'),name
 // İCMAL
 const same=(a,b)=>JSON.stringify(a)==JSON.stringify(b),sorted=l=>ord(l).map(d=>Object.entries(d).sort());
 const sum=()=>{ov.textContent='';const mon=iso().slice(0,7),L=D.leads,won=L.filter(d=>d.st=='won'&&(m=>`${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,'0')}`)(new Date(d.at||0))==mon),n=k=>L.filter(d=>by(ST,d.st)[0]==k).length,lt=L.filter(late),go=(k,f)=>()=>{if(f){fil=f;hooks.leads.forEach(x=>x())}open(k)};
- const g=el('div','kpi');for(const[v,a,r,f]of[[n('new'),'Yeni müraciət','Новые заявки',go('l','new')],[lt.length,'Əlaqə vaxtı çatıb','Пора связаться',go('l','late')],[n('talk'),'Danışıqda','В переговорах',go('l','talk')],[won.reduce((a,d)=>a+(+d.sum||0),0)+' AZN','Bu ayın müqavilələri','Договорились за месяц',go('l','won')],[D.works.length,'Portfolioya əlavə','Добавлено работ',go('w')],[D.reviews.length,'Rəylər','Отзывы',go('r')]]){const b=btn(a,r,'kc');b.prepend(el('b','',ready.leads?String(v):'…'));b.addEventListener('click',f);g.append(b)}ov.append(g);
+ const g=el('div','kpi');for(const[v,a,r,f,c='leads']of[[n('new'),'Yeni müraciət','Новые заявки',go('l','new')],[lt.length,'Əlaqə vaxtı çatıb','Пора связаться',go('l','late')],[n('talk'),'Danışıqda','В переговорах',go('l','talk')],[won.reduce((a,d)=>a+(+d.sum||0),0)+' AZN','Bu ayın müqavilələri','Договорились за месяц',go('l','won')],[D.works.length,'Portfolioya əlavə','Добавлено работ',go('w'),'works'],[D.reviews.length,'Rəylər','Отзывы',go('r'),'reviews']]){const b=btn(a,r,'kc');b.prepend(el('b','',ready[c]?String(v):fail[c]?'–':'…'));b.addEventListener('click',f);g.append(b)}ov.append(g);
  if(lt.length){const u=el('ul','al');for(const d of [...lt].sort((a,b)=>a.next<b.next?-1:1).slice(0,5)){const t=tel(d.phone),li=el('li','',el('div','',el('b','',d.name||''),el('p','late',nice(d.next)+(d.serv?', '+d.serv:''))));if(t){const a=el('a','pill','WhatsApp');a.href='https://wa.me/'+t;a.target='_blank';a.rel='noopener';li.append(a)}u.append(li)}ov.append(el('h2','',X('Bu gün əlaqə saxlayın','Свяжитесь сегодня')),u)}
  const cf=D.site.find(d=>d.id=='config');if(s.kind=='claude'&&(cf&&!same(Object.entries({...C0,...clean(cf)}).sort(),Object.entries(C0).sort())||!same(sorted(D.works),sorted(BZ.works))||!same(sorted(D.reviews),sorted(BZ.reviews))))ov.append(el('p','warn',X('Claude hesabı olmayan ziyarətçilər hələ köhnə məlumatı görür. Hamıya göstərmək üçün layihə çatında Claude-a "saytı yenilə" yazın.','Посетители без аккаунта Claude пока видят прежние данные. Чтобы показать всем, напишите Claude в чате проекта «обнови сайт».')))};
-Object.values(hooks).forEach(h=>h.push(sum));sum();open('v');return c=>hooks[c]?.forEach(f=>f())};
+Object.values(hooks).forEach(h=>h.push(sum));sum();open('v');probe();return c=>{hooks[c]?.forEach(f=>f());trouble()}};

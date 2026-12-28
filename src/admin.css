@@ -12,3 +12,4 @@
 .lf{display:grid;gap:14px;margin-top:20px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 16px;border:1px solid var(--glassB);border-radius:30px;color:var(--mid)}.chip[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#000}[data-mode=light] .chip[aria-pressed=true]{color:#fff}
 .pst{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}.late{color:#ff9d8a}[data-mode=light] .late{color:#b3261e}.warn{padding:14px 18px;border:1px solid var(--em);border-radius:14px;color:var(--ink)}
 .al li>.acts{flex:none;max-width:100%}.at{gap:4px}@media(max-width:700px){.at{display:flex;width:100%}.at button{flex:1 1 auto;padding:0 14px}}
+.tr{display:grid;gap:10px;margin-bottom:20px}.lgn .am p+p{margin-top:8px}

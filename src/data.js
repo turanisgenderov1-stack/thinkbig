@@ -1,6 +1,6 @@
 // MƏLUMAT QATI. D: yaddaşdan gələn sənədlər; ilk dəyərlər saytın içinə yazılıb (baza.json), ona görə sayt bazasız da işləyir
 const X=(az,ru)=>{const s=document.createElement('span');s.dataset.az=esc(az);s.dataset.ru=esc(ru);s.textContent=ln=='ru'?ru:az;return s},el=(tag,cls,...ch)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...ch);return e},say=(e,az,ru,bad)=>{e.textContent='';e.append(X(az,ru));e.classList.toggle('bad',!!bad)};
-const BZ=__BAZA__,D={site:[],works:BZ.works,reviews:BZ.reviews,leads:[],trash:[]},ready={},paint={};
+const BZ=__BAZA__,D={site:[],works:BZ.works,reviews:BZ.reviews,leads:[],trash:[]},ready={},fail={},paint={};
 const two=(az,ru)=>[az||ru||'',ru||az||''],ord=l=>[...l].sort((a,b)=>(b.at||0)-(a.at||0));
 let fileURL=()=>'';const media=id=>/^pf\/[\w.-]+$/.test(id||'')?id:/^[\w.-]{8,80}$/.test(id||'')?fileURL(id):'';
 // Yaddaş: Claude daxilində claudeStore, GitHub Pages-də githubStore (github.js). Hər ikisinin eyni metodları var
@@ -20,10 +20,10 @@ if(BZ.works.length)paint.works();if(BZ.reviews.length)paint.reviews();
 const gate=(a,r)=>say($('a-gate'),a,r);gate('Yoxlanılır...','Проверяем доступ...');let refresh=null;
 const store=(__STORE__)().catch(()=>null);
 store.then(async s=>{const no=()=>GH?gate('Admin panel hələ qoşulmayıb: məlumat bazası yoxdur.','Админ-панель ещё не подключена: нет базы данных.'):gate('Bu bölmə yalnız saytın sahibi üçündür. Sahibsinizsə, saytı Claude tətbiqində öz hesabınızla açın.','Этот раздел только для владельца сайта. Если вы владелец, откройте сайт в приложении Claude под своим аккаунтом.');if(!s)return no();
- const w=c=>s.watch(c,(l,sure)=>{D[c]=l;if(sure)ready[c]=true;paint[c]?.();refresh?.(c)},e=>{ready[c]=false;const m=GH&&e?.message||'';if(refresh)gate((['leads','trash'].includes(c)?'Müraciətlər və səbət açılmadı. ':'Məlumat yaddaşı ilə əlaqə kəsildi. ')+(m||'Səhifəni yeniləyin.'),(['leads','trash'].includes(c)?'Заявки и корзина недоступны. ':'Связь с хранилищем прервалась. ')+(m||'Обновите страницу.'))});
+ const w=c=>s.watch(c,(l,sure)=>{D[c]=l;if(sure){ready[c]=true;delete fail[c]}paint[c]?.();refresh?.(c)},e=>{ready[c]=false;fail[c]=e?.az?e:{az:'Məlumat yaddaşı ilə əlaqə kəsildi. Səhifəni yeniləyin.',ru:'Связь с хранилищем прервалась. Обновите страницу.'};refresh?.(c)});
  ['site','works','reviews'].forEach(w);
  if(!await s.owner)return s.signIn?s.signIn($('a-body'),gate):no();
  document.querySelector('.adl').hidden=false;s={...s,...await s.extras()};
  // admin.js yalnız sahib üçün yüklənir, ziyarətçilər onu endirmir
  const f=document.createElement('script');f.src='admin.js';f.onerror=()=>gate('Panel yüklənmədi. Səhifəni yeniləyin.','Панель не загрузилась. Обновите страницу.');
- f.onload=()=>{refresh=self.tbAdmin({$,X,el,say,esc,https,derive,ord,D,ready,C0,BZ,clean,media,s,get C(){return C},get ln(){return ln}});['leads','trash'].forEach(w)};document.body.append(f)});
+ f.onload=()=>{refresh=self.tbAdmin({$,X,el,say,esc,https,derive,ord,D,ready,fail,C0,BZ,clean,media,s,get C(){return C},get ln(){return ln}});['leads','trash'].forEach(w)};document.body.append(f)});

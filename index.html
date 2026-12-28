@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cq3gn4Pthtc35BjcG3aelTJHgh1tC7imNUPUKXfnkcA=' 'sha256-43dyhYWCquW29Z1ODQr1ZAj0yyYV9c05jw2RHERUCmE='; style-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cq3gn4Pthtc35BjcG3aelTJHgh1tC7imNUPUKXfnkcA=' 'sha256-onGOtzJoqoa8lw/9lNPXLAd7Kh74G+4X3Q37RcFOPKA='; style-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Think Big: SMM, sayt və mobiloqraf xidməti, Bakı</title><link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Two-page website of Think Big, a small digital agency in Baku, in Azerbaijani and Russian. Black monochrome design with falling hundred dollar bills, emerald accents and a black and white half-face portrait whose letters spell THINK, completed by BIG. Shows three monthly social media packages with prices, website, mobile video and support prices, a package calculator, who it serves, questions, a second page with portfolio including a sample QR menu, reviews and work process, and a form that prepares a WhatsApp message. Agency landing page.">
 <meta name="description" content="Sosial şəbəkələrin idarə olunması ayda 219 AZN-dən, bir səhifəlik sayt 269 AZN, mobiloqraf xidməti və texniki dəstək. Bakı və bütün Azərbaycan."><meta name="theme-color" content="#000000"><link rel="canonical" href="https://turanisgenderov1-stack.github.io/thinkbig/"><meta property="og:url" content="https://turanisgenderov1-stack.github.io/thinkbig/"><meta property="og:image" content="https://turanisgenderov1-stack.github.io/thinkbig/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -92,6 +92,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:center;padding
 .lf{display:grid;gap:14px;margin-top:20px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 16px;border:1px solid var(--glassB);border-radius:30px;color:var(--mid)}.chip[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#000}[data-mode=light] .chip[aria-pressed=true]{color:#fff}
 .pst{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}.late{color:#ff9d8a}[data-mode=light] .late{color:#b3261e}.warn{padding:14px 18px;border:1px solid var(--em);border-radius:14px;color:var(--ink)}
 .al li>.acts{flex:none;max-width:100%}.at{gap:4px}@media(max-width:700px){.at{display:flex;width:100%}.at button{flex:1 1 auto;padding:0 14px}}
+.tr{display:grid;gap:10px;margin-bottom:20px}.lgn .am p+p{margin-top:8px}
 .mode .m,[data-mode=light] .mode .s{display:none}[data-mode=light] .mode .m{display:block}.mode{font-size:21px;transition:color .2s}.mode:hover{color:var(--em)}
 @media(max-width:430px){.bar .icn[href]{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
@@ -230,7 +231,7 @@ const route=first=>{const id=location.hash.slice(1),e=$(id),v2=$('v2'),was=v2.hi
 addEventListener('hashchange',()=>route());route(true);
 // MƏLUMAT QATI. D: yaddaşdan gələn sənədlər; ilk dəyərlər saytın içinə yazılıb (baza.json), ona görə sayt bazasız da işləyir
 const X=(az,ru)=>{const s=document.createElement('span');s.dataset.az=esc(az);s.dataset.ru=esc(ru);s.textContent=ln=='ru'?ru:az;return s},el=(tag,cls,...ch)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...ch);return e},say=(e,az,ru,bad)=>{e.textContent='';e.append(X(az,ru));e.classList.toggle('bad',!!bad)};
-const BZ={"works": [], "reviews": []},D={site:[],works:BZ.works,reviews:BZ.reviews,leads:[],trash:[]},ready={},paint={};
+const BZ={"works": [], "reviews": []},D={site:[],works:BZ.works,reviews:BZ.reviews,leads:[],trash:[]},ready={},fail={},paint={};
 const two=(az,ru)=>[az||ru||'',ru||az||''],ord=l=>[...l].sort((a,b)=>(b.at||0)-(a.at||0));
 let fileURL=()=>'';const media=id=>/^pf\/[\w.-]+$/.test(id||'')?id:/^[\w.-]{8,80}$/.test(id||'')?fileURL(id):'';
 // Yaddaş: Claude daxilində claudeStore, GitHub Pages-də githubStore (github.js). Hər ikisinin eyni metodları var
@@ -242,8 +243,20 @@ const claudeStore=async()=>{const use=n=>window.claude?.use?Promise.race([window
 // GITHUB YADDAŞI (GitHub Pages nəşri). Açıq məlumat: thinkbig/data/data.json (hamı oxuyur). Müraciətlər və səbət: yalnız BAĞLI thinkbig-data reposunda.
 // Açar (token) yalnız sahibin brauzerində saxlanır, kodda yoxdur
 const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open:['thinkbig','data/data.json'],shut:['thinkbig-data','baza.json']},where=c=>['leads','trash'].includes(c)?'shut':'open';
- let key='';try{key=localStorage.getItem(N)||''}catch{}
- const api=async(repo,p,o={})=>{const r=await fetch(`https://api.github.com/repos/${O}/${repo}${p}`,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+key,...o.headers}});if(!r.ok){const e=Error(r.status==401?(ln=='ru'?'Токен GitHub недействителен.':'GitHub açarı etibarsızdır.'):r.status==403||r.status==404?(ln=='ru'?'У токена нет доступа к репозиторию '+repo+'.':repo+' reposuna açarın icazəsi yoxdur.'):'GitHub '+r.status);e.status=r.status;throw e}return r.status==204?null:r.json()};
+ let key='',why=null;try{key=localStorage.getItem(N)||''}catch{}
+ // hər xəta iki dildədir və əsl səbəbi deyir. Token növü başlığından bilinir: ghp_ = classic, github_pat_ = fine-grained
+ const err=(az,ru,status)=>{const e=Error(ln=='ru'?ru:az);return Object.assign(e,{az,ru,status})},old=()=>/^gh[a-z]_/.test(key),
+  noSee=r=>old()?err(`Bu, köhnə növ (classic) tokendir və ${r} reposunu görmür. Fine-grained token ilə daxil olun.`,`Это токен старого типа (classic), и он не видит репозиторий ${r}. Войдите с токеном fine-grained.`,404):err(`Token ${r} reposunu görmür. Tokenin Repository access bölməsində ${r} seçilməlidir.`,`Токен не видит репозиторий ${r}. Его нужно выбрать в разделе Repository access этого токена.`,404),
+  noWrite=r=>err(`Tokenin ${r} reposuna yazmaq icazəsi yoxdur. Permissions bölməsində Contents: Read and write olmalıdır.`,`У токена нет права записи в ${r}. В разделе Permissions должно быть Contents: Read and write.`,403);
+ const api=async(repo,p,o={})=>{let r;try{r=await fetch(`https://api.github.com/repos/${O}/${repo}${p}`,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+key,...o.headers}})}catch{throw err('GitHub ilə əlaqə alınmadı. İnterneti yoxlayın.','Нет связи с GitHub. Проверьте интернет.',0)}
+  if(r.ok)return r.status==204?null:r.json();const m=(await r.json().catch(()=>({}))).message||'';
+  if(r.status==401)throw err('Token etibarsızdır və ya vaxtı bitib.','Токен недействителен или его срок истёк.',401);
+  if(r.status==429||/rate limit/i.test(m))throw err('GitHub sorğu limiti dolub. Bir azdan yenidən cəhd edin.','Превышен лимит запросов GitHub. Попробуйте позже.',429);
+  if(r.status==403)throw o.method?noWrite(repo):noSee(repo);if(r.status==404&&!p)throw noSee(repo);if(r.status==404&&o.method)throw noWrite(repo);
+  throw err('GitHub cavabı: '+r.status+' '+m,'Ответ GitHub: '+r.status+' '+m,r.status)};
+ // hər iki reponu oxumaq və yazmaq icazəsini yoxlayır. Yazı sınağı heç bir faylı dəyişmir: heç yerə bağlanmayan blob yaradır
+ const check=async()=>(await Promise.all([J.open[0],J.shut[0]].map(async r=>{try{const j=await api(r,'');if(r==J.shut[0]&&j.private!==true)return opened();await api(r,'/git/blobs',{method:'POST',body:JSON.stringify({content:'thinkbig',encoding:'utf-8'})})}catch(e){return e}}))).filter(Boolean);
+ const opened=()=>err('thinkbig-data reposu bağlı (private) olmalıdır.','Репозиторий thinkbig-data должен быть закрытым (private).',1);
  const enc=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)},dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
  const url=(f)=>'/contents/'+f.split('/').map(encodeURIComponent).join('/');
  const read=async w=>{const[r,f]=J[w];try{const j=await api(r,url(f)),t=j.content?dec(j.content):dec((await api(r,'/git/blobs/'+j.sha)).content);return{sha:j.sha,data:JSON.parse(t)}}catch(e){if(e.status==404)return{data:{}};throw e}};
@@ -251,10 +264,11 @@ const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open
  // yazılar növbə ilə gedir; fayl bu arada dəyişibsə (409), yenidən oxuyub təkrar edirik
  let line=Promise.resolve();const change=(c,f)=>{const job=async()=>{const w=where(c),[r,p]=J[w];if(w=='shut')await isShut();for(let i=0;;i++){const{sha,data}=await read(w);data[c]=f(data[c]||[]);try{await api(r,url(p),{method:'PUT',body:JSON.stringify({message:'Panel: '+c,content:enc(new TextEncoder().encode(JSON.stringify(data,null,1))),...(sha?{sha}:{})})});giveAll(w,data);return}catch(e){if(i<2&&(e.status==409||e.status==422)){await new Promise(z=>setTimeout(z,600));continue}throw e}}};return line=line.then(job,job)};
  // müştəri məlumatı heç vaxt açıq repoya yazılmır
- let shutOK=false;const isShut=async()=>{if(shutOK)return;const r=await api(J.shut[0],'');if(r.private!==true)throw Error(ln=='ru'?'Репозиторий thinkbig-data должен быть закрытым (private).':'thinkbig-data reposu bağlı (private) olmalıdır.');shutOK=true};
+ let shutOK=false;const isShut=async()=>{if(shutOK)return;const r=await api(J.shut[0],'');if(r.private!==true)throw opened();shutOK=true};
  const pub=async()=>{const r=await fetch('data/data.json',{cache:'no-store'});return r.ok?r.json():{}};
  let mine=false;const pull=async w=>{if(w=='shut'){await isShut();giveAll(w,(await read(w)).data)}else giveAll(w,mine?(await read(w)).data:await pub())};
- const later={},ask=(c,err)=>{const w=where(c);(later[w]??=[]).push(err);if(later[w].length==1)setTimeout(()=>{const l=later[w];later[w]=0;pull(w).catch(e=>{if(w=='shut'||mine)l.forEach(f=>f?.(e))})})};
+ // xəta olanda yaddaşdakı surət unudulur ki, əlaqə bərpa olunanda məlumat yenidən verilsin
+ const later={},ask=c=>{const w=where(c);if(later[w])return later[w];return later[w]=new Promise(z=>setTimeout(z)).then(()=>{later[w]=0;return pull(w)}).catch(e=>{if(w=='shut'||mine)Object.keys(W).filter(x=>where(x)==w).forEach(x=>{delete W[x].s;W[x].err?.(e)})})};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(W).forEach(c=>ask(c))});
  const EXT={'video/mp4':'mp4','image/webp':'webp','image/png':'png','image/jpeg':'jpg'};
  const files={max:20,upload:async f=>{const id=`pf/u-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.${EXT[f.type]||'jpg'}`;await(line=line.then(()=>{},()=>{}).then(async()=>api('thinkbig',url(id),{method:'PUT',body:JSON.stringify({message:'Panel: fayl',content:enc(new Uint8Array(await f.arrayBuffer()))})})));return{id}},
@@ -262,14 +276,14 @@ const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open
   delete:async(id,f)=>api('thinkbig',url(id),{method:'DELETE',body:JSON.stringify({message:'Panel: artıq fayl silindi',sha:f.sha})})};
  const dl={save:async({filename,data})=>{const l=el('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),9000)}};
  const drop=()=>{key='';try{localStorage.removeItem(N)}catch{}};
- const owner=key?api('thinkbig','').then(r=>mine=r.permissions?.push===true).catch(e=>{if(e.status==401)drop();return false}):Promise.resolve(false);
+ const owner=key?api('thinkbig','').then(r=>mine=r.permissions?.push===true).catch(e=>{if(e.status==401)drop();why=e;return false}):Promise.resolve(false);
  return{kind:'github',owner,extras:async()=>{setInterval(()=>{if(!document.hidden)Object.keys(W).forEach(c=>ask(c))},120000);return{files,dl}},
-  watch:(c,f,err)=>{W[c]={f};owner.then(()=>ask(c,err))},
+  watch:(c,f,err)=>{W[c]={f,err};owner.then(()=>ask(c))},check,reload:()=>Promise.all([ask('site'),ask('leads')]),
   save:(c,id,d)=>{id||=Date.now().toString(36)+Math.random().toString(36).slice(2,8);return change(c,l=>{const i=l.findIndex(x=>x.id==id),n={...d,id};i<0?l.push(n):l[i]=n;return l})},
   del:(c,id)=>change(c,l=>l.filter(x=>x.id!=id)),
   signOut:()=>{drop();location.reload()},
-  signIn:(box,g)=>{g('Giriş yalnız saytın sahibi üçündür.','Вход только для владельца сайта.');const i=el('input'),q=el('p','am'),go=el('button','pill solid',X('Daxil ol','Войти')),f=el('form','lgn',el('label','',X('GitHub açarı (token)','Токен GitHub'),i),go,q,el('p','',X('Açar yalnız bu brauzerdə saxlanır.','Токен хранится только в этом браузере.')));i.id='pw-token';i.type='password';i.autocomplete='current-password';i.required=true;q.setAttribute('role','status');box.hidden=false;box.append(f);
-   f.addEventListener('submit',async e=>{e.preventDefault();go.disabled=true;key=i.value.trim();try{const r=await api('thinkbig','');if(r.permissions?.push!==true)throw Error(ln=='ru'?'Нет прав на запись в репозиторий.':'Repoya yazmaq icazəsi yoxdur.');localStorage.setItem(N,key);location.reload()}catch(x){key='';i.value='';say(q,x.message||'',x.message||'',true)}finally{go.disabled=false}})}}};
+  signIn:(box,g)=>{g('Giriş yalnız saytın sahibi üçündür.','Вход только для владельца сайта.');const i=el('input'),q=el('div','am'),go=el('button','pill solid',X('Daxil ol','Войти')),f=el('form','lgn',el('label','',X('GitHub açarı (token)','Токен GitHub'),i),go,q,el('p','',X('Token yalnız bu brauzerdə saxlanır. thinkbig və thinkbig-data repolarına Contents: Read and write icazəsi lazımdır.','Токен хранится только в этом браузере. Нужен доступ к thinkbig и thinkbig-data с правом Contents: Read and write.')));i.id='pw-token';i.type='password';i.autocomplete='current-password';i.required=true;q.setAttribute('role','status');box.hidden=false;box.append(f);if(why)say(q,why.az,why.ru,true);
+   f.addEventListener('submit',async e=>{e.preventDefault();go.disabled=true;key=i.value.trim();say(q,'Yoxlanılır...','Проверяем...');const bad=await check().catch(x=>[x]);if(!bad.length){try{localStorage.setItem(N,key);location.reload();return}catch{bad.push(err('Brauzer tokeni saxlaya bilmədi. Gizli rejimdən çıxın.','Браузер не смог сохранить токен. Выйдите из режима инкогнито.'))}}key='';i.value='';q.textContent='';q.classList.add('bad');[...new Map(bad.map(x=>[x.az,x])).values()].forEach(x=>q.append(el('p','',X(x.az||x.message,x.ru||x.message))));go.disabled=false})}}};
 
 const lang2=(tag,cls,a,b)=>{const[x,y]=two(a,b),e=el(tag,cls);e.dataset.az=esc(x);e.dataset.ru=esc(y);e.textContent=ln=='ru'?y:x;return e};
 paint.site=()=>{C={...C0,...clean(D.site.find(d=>d.id=='config'))};applyC()};
@@ -281,15 +295,15 @@ if(BZ.works.length)paint.works();if(BZ.reviews.length)paint.reviews();
 const gate=(a,r)=>say($('a-gate'),a,r);gate('Yoxlanılır...','Проверяем доступ...');let refresh=null;
 const store=(githubStore)().catch(()=>null);
 store.then(async s=>{const no=()=>GH?gate('Admin panel hələ qoşulmayıb: məlumat bazası yoxdur.','Админ-панель ещё не подключена: нет базы данных.'):gate('Bu bölmə yalnız saytın sahibi üçündür. Sahibsinizsə, saytı Claude tətbiqində öz hesabınızla açın.','Этот раздел только для владельца сайта. Если вы владелец, откройте сайт в приложении Claude под своим аккаунтом.');if(!s)return no();
- const w=c=>s.watch(c,(l,sure)=>{D[c]=l;if(sure)ready[c]=true;paint[c]?.();refresh?.(c)},e=>{ready[c]=false;const m=GH&&e?.message||'';if(refresh)gate((['leads','trash'].includes(c)?'Müraciətlər və səbət açılmadı. ':'Məlumat yaddaşı ilə əlaqə kəsildi. ')+(m||'Səhifəni yeniləyin.'),(['leads','trash'].includes(c)?'Заявки и корзина недоступны. ':'Связь с хранилищем прервалась. ')+(m||'Обновите страницу.'))});
+ const w=c=>s.watch(c,(l,sure)=>{D[c]=l;if(sure){ready[c]=true;delete fail[c]}paint[c]?.();refresh?.(c)},e=>{ready[c]=false;fail[c]=e?.az?e:{az:'Məlumat yaddaşı ilə əlaqə kəsildi. Səhifəni yeniləyin.',ru:'Связь с хранилищем прервалась. Обновите страницу.'};refresh?.(c)});
  ['site','works','reviews'].forEach(w);
  if(!await s.owner)return s.signIn?s.signIn($('a-body'),gate):no();
  document.querySelector('.adl').hidden=false;s={...s,...await s.extras()};
  // admin.js yalnız sahib üçün yüklənir, ziyarətçilər onu endirmir
- const f=document.createElement('script');f.src='admin.1d8baeac.js';f.onerror=()=>gate('Panel yüklənmədi. Səhifəni yeniləyin.','Панель не загрузилась. Обновите страницу.');
- f.onload=()=>{refresh=self.tbAdmin({$,X,el,say,esc,https,derive,ord,D,ready,C0,BZ,clean,media,s,get C(){return C},get ln(){return ln}});['leads','trash'].forEach(w)};document.body.append(f)});
+ const f=document.createElement('script');f.src='admin.5354adda.js';f.onerror=()=>gate('Panel yüklənmədi. Səhifəni yeniləyin.','Панель не загрузилась. Обновите страницу.');
+ f.onload=()=>{refresh=self.tbAdmin({$,X,el,say,esc,https,derive,ord,D,ready,fail,C0,BZ,clean,media,s,get C(){return C},get ln(){return ln}});['leads','trash'].forEach(w)};document.body.append(f)});
 }// Yeni versiya: brauzerin keşindəki köhnə səhifə özü yenilənir. Forma doldurulursa, gözləyirik
-{const VER="19e791998d34",chk=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json()).v,busy=location.hash=='#admin'||[...document.querySelectorAll('#f input,#f textarea')].some(e=>e.value);if(v&&v!=VER&&!busy&&sessionStorage.getItem('tb-new')!=v){sessionStorage.setItem('tb-new',v);await fetch(location.pathname,{cache:'reload'});location.reload()}}catch{}};
+{const VER="1b31ec48c4aa";let first=true;const chk=async()=>{const start=first;first=false;if(document.hidden)return;try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json()).v,busy=location.hash=='#admin'&&!start||[...document.querySelectorAll('#f input,#f textarea')].some(e=>e.value);if(v&&v!=VER&&!busy&&sessionStorage.getItem('tb-new')!=v){sessionStorage.setItem('tb-new',v);await fetch(location.pathname,{cache:'reload'});location.reload()}}catch{}};
 addEventListener('load',chk);document.addEventListener('visibilitychange',chk);
 // bu saytın köhnə versiyalarından qalan açarlar silinir
 try{const ok=['tb-lang','tb-mode','tb-auth'];Object.keys(localStorage).filter(k=>k.startsWith('tb-')&&!ok.includes(k)).forEach(k=>localStorage.removeItem(k))}catch{}}
