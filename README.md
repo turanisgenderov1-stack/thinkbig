@@ -1,6 +1,6 @@
 # Think Big
 
-Сайт агентства Think Big: https://turanisgenderov1-stack.github.io/thinkbig/
+Сайт агентства Think Big: https://thinkbig.az/
 
 - Корень репозитория: готовый сайт для GitHub Pages (ветка `main`, папка `/`). Файлы в корне не правят руками, их создаёт сборка.
 - `data/data.json`: цены, акция, контакты, работы и отзывы из админ-панели. Их видят все посетители.

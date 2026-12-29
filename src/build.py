@@ -278,7 +278,9 @@ FNT={'cyrillic':_f+'SHYjedg.woff2','latin-ext':_f+'YHYjedg.woff2','latin':_f+'WH
 _u={'cyrillic':'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116','latin-ext':'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF','latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'}
 FACE=''.join(f'@font-face{{font-family:Oswald;font-weight:400 700;font-display:swap;src:url({FNT[k]}) format("woff2");unicode-range:{_u[k]}}}' for k in FNT)+'@font-face{font-family:OswaldF;src:local("Arial Narrow"),local("Arial");size-adjust:84%;ascent-override:142%;descent-override:34%;line-gap-override:0%}'
 # İki nəşr: index.html + dist/claude (Claude linki) və dist/github (GitHub Pages, baza GitHub repolarındadır: github.js)
-BAZA=json.load(open(D+'baza.json')); URL='https://turanisgenderov1-stack.github.io/thinkbig/'
+BAZA=json.load(open(D+'baza.json')); 
+# Öz domenimiz: DNS GitHub-a yönələndən SONRA 'thinkbig.az' yazın. Tez yazılsa, github.io ünvanı işləməyən domenə yönləndirər
+DOMAIN='thinkbig.az'; URL=f'https://{DOMAIN}/' if DOMAIN else 'https://turanisgenderov1-stack.github.io/thinkbig/'
 gh_js=open(D+'github.js').read()
 jd=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c')
 def render(gh,css,js,ver=''):
@@ -340,6 +342,9 @@ def dist(name,gh):
         sh=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',src,re.S))
         src=src.replace('<meta charset="utf-8">',f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' {sh}; style-src \'self\' \'unsafe-inline\'; font-src https://fonts.gstatic.com; img-src \'self\' data: blob:; media-src \'self\' blob:; connect-src \'self\' https://api.github.com; object-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin">',1)
         open(o+'version.json','w').write(json.dumps({'v':ver})); open(o+'.nojekyll','w').close()
+        if DOMAIN:
+            open(o+'CNAME','w').write(DOMAIN+'\n'); open(o+'robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n')
+            open(o+'sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc></url></urlset>\n')
         open(o+'icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 130 350 350"><rect x="110" y="130" width="350" height="350" rx="70" fill="#000"/><path fill="#3dd68c" fill-rule="evenodd" d="'+_r(_L['BULB'])+'"/></svg>')
     open(o+'index.html','w').write(src)
 dist('claude',False); dist('github',True)
