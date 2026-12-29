@@ -23,7 +23,7 @@ const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open
  let line=Promise.resolve();const change=(c,f)=>{const job=async()=>{const w=where(c),[r,p]=J[w];if(w=='shut')await isShut();for(let i=0;;i++){const{sha,data}=await read(w);data[c]=f(data[c]||[]);try{await api(r,url(p),{method:'PUT',body:JSON.stringify({message:'Panel: '+c,content:enc(new TextEncoder().encode(JSON.stringify(data,null,1))),...(sha?{sha}:{})})});giveAll(w,data);return}catch(e){if(i<2&&(e.status==409||e.status==422)){await new Promise(z=>setTimeout(z,600));continue}throw e}}};return line=line.then(job,job)};
  // müştəri məlumatı heç vaxt açıq repoya yazılmır
  let shutOK=false;const isShut=async()=>{if(shutOK)return;const r=await api(J.shut[0],'');if(r.private!==true)throw opened();shutOK=true};
- const pub=async()=>{const r=await fetch('data/data.json',{cache:'no-store'});return r.ok?r.json():{}};
+ const pub=async()=>{const r=await fetch('data/data.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
  let mine=false;const pull=async w=>{if(w=='shut'){await isShut();giveAll(w,(await read(w)).data)}else giveAll(w,mine?(await read(w)).data:await pub())};
  // xəta olanda yaddaşdakı surət unudulur ki, əlaqə bərpa olunanda məlumat yenidən verilsin
  const later={},ask=c=>{const w=where(c);if(later[w])return later[w];return later[w]=new Promise(z=>setTimeout(z)).then(()=>{later[w]=0;return pull(w)}).catch(e=>{if(w=='shut'||mine)Object.keys(W).filter(x=>where(x)==w).forEach(x=>{delete W[x].s;W[x].err?.(e)})})};
