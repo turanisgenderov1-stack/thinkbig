@@ -1,6 +1,6 @@
 // GITHUB YADDAŞI (GitHub Pages nəşri). Açıq məlumat: thinkbig/data/data.json (hamı oxuyur). Müraciətlər və səbət: yalnız BAĞLI thinkbig-data reposunda.
 // Açar (token) yalnız sahibin brauzerində saxlanır, kodda yoxdur
-const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open:['thinkbig','data/data.json'],shut:['thinkbig-data','baza.json']},where=c=>['leads','trash'].includes(c)?'shut':'open';
+const githubStore=async()=>{const O='turanisgenderov1-stack',N='tb-auth',J={open:['thinkbig','data/data.json'],shut:['thinkbig-data','baza.json']},where=c=>['leads','trash','priv'].includes(c)?'shut':'open';
  let key='',why=null;try{key=localStorage.getItem(N)||''}catch{}
  // hər xəta iki dildədir və əsl səbəbi deyir. Token növü başlığından bilinir: ghp_ = classic, github_pat_ = fine-grained
  const err=(az,ru,status)=>{const e=Error(ln=='ru'?ru:az);return Object.assign(e,{az,ru,status})},old=()=>/^gh[a-z]_/.test(key),
