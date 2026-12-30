@@ -1,6 +1,6 @@
 const GH=__GH__;
 // Qiymətlər və əlaqə məlumatı: C0 saytın içindəki dəyərlərdir, admin paneldə saxlananlar onların üstünə yazılır
-const C0=__C__,CNT=__CNT__,STR=['phone','ig','fb','li'];let C={...C0},V={},calcReady=false;
+const C0=__C__,CNT=__CNT__,STR=['phone','ig','fb','yt','li'];let C={...C0},V={},calcReady=false;
 const rn=x=>Math.floor(x+.5),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),https=u=>{try{const x=new URL(u);return x.protocol=='https:'?x.href:''}catch{return''}};
 const clean=d=>{const o={};for(const k in C0){const v=d?.[k];if(k=='phone'){if(/^994\d{9}$/.test(v))o[k]=v}else if(STR.includes(k)){if(typeof v=='string')o[k]=https(v)}else if(typeof v=='number'&&isFinite(v)&&v>=0&&v<1e6)o[k]=v}return o};
 // sıra sayı şəkilçisi: 10-cu, 5-ci, 6-cı, 3-cü
