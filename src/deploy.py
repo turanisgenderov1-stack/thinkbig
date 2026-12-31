@@ -1,5 +1,5 @@
 """Saytı qurur və thinkbig reposunun surətinə köçürür: python3 deploy.py /home/user/thinkbig
-Panelin yazdığı data/ və pf/u-* fayllarına toxunmur. Əvvəl `git pull`, sonra commit və push əl ilə."""
+Panelin yazdığı data/ və pf/u-* fayllarına, həmçinin mekteb/ qovluğuna (Tibi məktəbi, başqa iş axını yazır, sitemap-a əlavə etmə) toxunmur. Əvvəl `git pull`, sonra commit və push əl ilə."""
 import os,sys,shutil,subprocess
 S=os.path.dirname(os.path.abspath(__file__))+'/'; R=os.path.abspath(sys.argv[1])+'/'
 assert os.path.isdir(R+'.git'),'repo deyil: '+R

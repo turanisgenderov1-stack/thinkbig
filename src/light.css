@@ -7,7 +7,7 @@
 [data-mode=light] header::before{display:none}[data-mode=light] header{background:#f2f5f1;border-color:var(--line)}[data-mode=light] header:has(.open),[data-mode=light] .bar nav.open{background:#fff}
 [data-mode=light] .money.on{opacity:.75}[data-mode=light] .money.on.low{opacity:.16}
 [data-mode=light] .hero::before{display:none}[data-mode=light] .hero .txt::before{background:radial-gradient(closest-side,#f2f5f1f2 40%,transparent);filter:none}[data-mode=light] .hero .pill:not(.solid,:hover){background:#fff}
-[data-mode=light] .face{--em:#2fcf8e;mix-blend-mode:normal;isolation:isolate}[data-mode=light] .face::before{content:"";position:absolute;z-index:-1;inset:-70px calc(-24px - max(0px,(100vw - 1328px)/2)) 0 -28px;background:#000}
+[data-mode=light] .msh{opacity:.3}[data-mode=light] .face{background:radial-gradient(closest-side,#f2f5f1 55%,#f2f5f100)}
 [data-mode=light] :is(.grid,.feed){background:#fff;box-shadow:var(--lift)}[data-mode=light] :is(.go,.tabs,.ybar,input,select,textarea){background:#fff}[data-mode=light] .yrow option{background:#fff}
 [data-mode=light] .ybar{box-shadow:0 -14px 30px -22px #0c141066}[data-mode=light] :is(.shots,.xm,.ba,.qrd) img,[data-mode=light] .g3 .zm,[data-mode=light] .vd{box-shadow:var(--lift)}
 [data-mode=light] :is(.main,.offer){--ink:#f2f5f1;--em:#3fdc9b;--emd:#3fdc9b;--mid:#c4d2ca;--line:#ffffff2e;background:var(--deep);color:#fff}
@@ -15,8 +15,8 @@
 [data-mode=light] :is(.main,.offer) .pill{background:#fff;border-color:#fff;color:#0c1410}[data-mode=light] :is(.main,.offer) .pill:hover{background:#3fdc9b;border-color:#3fdc9b;color:#0c1410}[data-mode=light] :is(.main,.offer) :focus-visible{outline-color:#fff}
 [data-mode=light] .ph span{color:#07301f}[data-mode=light] :is(.soc a:hover,.go a:hover i,.tabs [aria-selected=true],.tabs [aria-selected=true]:hover){color:#fff}
 [data-mode=light] .vd i{color:#fff;border-color:#fff}[data-mode=light] #zoom .icn{color:#fff}[data-mode=light] :is(.as label small.bad,.am.bad){color:#b3261e}[data-mode=light] .soc span{opacity:1}
-@media(max-width:900px){[data-mode=light] .face{margin-bottom:0}[data-mode=light] .face::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}[data-mode=light] .hero .txt{padding-top:30px}[data-mode=light] .hero .txt::before{display:none}}
-@media(min-width:560px) and (max-height:500px){[data-mode=light] .face::before{left:-16px;right:-24px}[data-mode=light] .hero .txt{padding-top:8px}}
+@media(max-width:900px){[data-mode=light] .hero .txt::before{display:none}}
+
 @media(max-width:350px){.bar{gap:5px}.brand{font-size:17px}.lang button{min-width:44px}.icn{flex:none}}
 /* "Kimlərlə işləyirik": şəkillər kartın fonunda, aşağıda görünür, mətnin arxasında solğundur */
 .seg{grid-template-columns:repeat(5,minmax(0,1fr))}.who.seg li{grid-column:auto;position:relative;overflow:hidden;min-height:212px;padding:20px 20px 82px!important}
